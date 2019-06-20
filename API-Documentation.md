@@ -1,4 +1,4 @@
-```
+```swift
 /// The SunburstConfiguration is the main configuration class used to create the SunburstView
 public class SunburstConfiguration: BindableObject {
     public var nodes: [Node] = []
@@ -22,7 +22,7 @@ public class SunburstConfiguration: BindableObject {
 }
 ```
 
-```
+```swift
 /// The `Node` class holds the data shown in the diagram
 public class Node: Identifiable {
     public let name: String
@@ -39,7 +39,7 @@ public class Node: Identifiable {
 }
 ```
 
-```
+```swift
 public enum CalculationMode: Hashable {
     /// Default, values are not used. Divide the circle into equal parts from root. Child elements also divide their parents into equal parts.
     case ordinalFromRoot
@@ -52,7 +52,7 @@ public enum CalculationMode: Hashable {
 }
 ```
 
-```
+```swift
 public enum NodesSort: Hashable {
     /// Default. Will preserve the provided order.
     case none
@@ -63,7 +63,7 @@ public enum NodesSort: Hashable {
 }
 ```
 
-```
+```swift
 public enum ArcMinimumAngle: Hashable {
     /// Default. Will show all arcs
     case showAll
