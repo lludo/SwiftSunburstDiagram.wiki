@@ -44,6 +44,8 @@ The `SunburstConfiguration` is the main configuration class used to initialize a
 
 ```swift
 class SunburstConfiguration: BindableObject {
+    init(nodes: [Node], calculationMode: CalculationMode = .ordinalFromRoot, nodesSort: NodesSort = .none)
+    
     var nodes: [Node] = []
     var calculationMode: CalculationMode = .ordinalFromRoot
     var nodesSort: NodesSort = .none
@@ -60,8 +62,6 @@ class SunburstConfiguration: BindableObject {
     var maximumRingsShownCount: UInt? = nil
     /// Rings passed this will be shown collapsed (to show more rings with less data)
     var maximumExpandedRingsShownCount: UInt? = nil
-
-    init(nodes: [Node], calculationMode: CalculationMode = .ordinalFromRoot, nodesSort: NodesSort = .none)
 }
 ```
 
@@ -72,6 +72,9 @@ The `Node` class holds the data shown in the diagram.
 
 ```swift
 class Node: Identifiable {
+    init(name: String, showName: Bool = true, image: UIImage? = nil, 
+        value: Double? = nil, backgroundColor: UIColor? = nil, children: [Node]? = nil)
+    
     let name: String
     var children: [Node]? = nil
     var value: Double? = nil
@@ -79,10 +82,6 @@ class Node: Identifiable {
     var showName: Bool = true
     var image: UIImage? = nil
     var backgroundColor: UIColor? = nil
-    
-    init(name: String, showName: Bool = true, image: UIImage? = nil,
-        value: Double? = nil, backgroundColor: UIColor? = nil, children: [Node]? = nil)
-    }
 }
 ```
 
